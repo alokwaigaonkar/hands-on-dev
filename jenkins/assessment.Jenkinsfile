@@ -7,7 +7,19 @@ pipeline {
     }
  
     stages {
-        stage('Test'){
+    stage('Test){
+    steps{
+                checkout scm
+                echo "Owner: ${params.OWNER}"
+                echo "Application Port: ${params.APP_PORT}"
+    sh '''
+                
+                pwd
+                ls -la
+                '''
+    }
+    }
+        stage('Checkout'){
             steps {
                 sh '''
                 python3 -m venv .venv
