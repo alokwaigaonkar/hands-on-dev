@@ -1,8 +1,8 @@
 pipeline{
     agent{
-        'linux-lab'
+       label 'linux-lab'
     }
-    parameter{
+    parameters{
         string(name: 'OWNER',defaultValue: '')
         string(name: 'APP_PORT',defaultValue: '')
     }
