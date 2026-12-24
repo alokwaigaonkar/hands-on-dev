@@ -31,5 +31,18 @@ pipeline {
                 '''
             }
         }
+        stage('Package){
+        steps{
+        sh '''
+        ARTIFACT="sre-lab-${OWNER}-${BUILD_NUMBER}.tar.gz"
+        tar -czf "$ARTIFACT" app.py requirements.txt Dockerfile
+        sha256sum "$ARTIFACT" > "ARTIFACT.sha256"
+        ls -lh "$ARTIFACT" "$ARTIFACT.sha256"
+        tar -tzf "$ARTIFACT"
+        cat "$ARTIFACT.sha256"
+        sha256sum -c "$ARTIFACT.sha256"
+        '''
+        }
+        }
     }
 }
