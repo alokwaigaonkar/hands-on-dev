@@ -11,7 +11,7 @@ pipeline{
             steps{
                checkout scm
                echo "Owner : ${params.OWNER}"
-               echo "Application Port:${parans.APP_PORT}"
+               echo "Application Port:${params.APP_PORT}"
                sh 'pwd'
                sh 'ls -la'
             }
