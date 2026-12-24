@@ -31,7 +31,7 @@ pipeline {
                 '''
             }
         }
-        stage('Package){
+        stage('Package'){
         steps{
         sh '''
         ARTIFACT="sre-lab-${OWNER}-${BUILD_NUMBER}.tar.gz"
