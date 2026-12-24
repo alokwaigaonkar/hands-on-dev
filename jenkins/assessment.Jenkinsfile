@@ -7,7 +7,7 @@ pipeline {
     }
  
     stages {
-    stage('Test){
+    stage('Test'){
     steps{
                 checkout scm
                 echo "Owner: ${params.OWNER}"
